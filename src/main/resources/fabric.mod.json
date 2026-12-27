@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "breachswap",
+  "version": "${version}",
+  "name": "Breach Swap Indicator",
+  "description": "Shows when a Breach Swap hit is confirmed. Display only.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.breachswap.BreachSwapClient"] },
+  "mixins": ["breachswap.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.1", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*" }
+}
