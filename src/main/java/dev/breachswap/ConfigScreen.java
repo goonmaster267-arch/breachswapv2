@@ -29,6 +29,7 @@ public class ConfigScreen extends Screen {
         option(() -> "Color: " + Hud.COLOR_NAMES[Math.floorMod(c.color, 4)], () -> c.color = (c.color + 1) % 4);
         option(() -> "Min charge: " + c.requiredCharge + "%",
                 () -> c.requiredCharge = c.requiredCharge >= 100 ? 0 : c.requiredCharge + 10);
+        option(() -> "Instant: " + onOff(c.instant), () -> c.instant = !c.instant);
         option(() -> "Move text", () -> minecraft.setScreen(new MoveScreen(this)));
         text("Message", c.message, v -> c.message = v, height / 2 + 36);
         addRenderableWidget(Button.builder(Component.literal("Preview"), b -> {

@@ -8,7 +8,9 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public final class Config {
     public boolean enabled = true, sound = true, animations = true;
-    public int durationMs = 1250;
+    public int durationMs = 1000;
+    /** Show on the swing instead of waiting for the server's damage event. */
+    public boolean instant = true;
     /** Text centre as a fraction of the screen size. */
     public float posX = 0.5f, posY = 0.65f;
     public int color = 0;

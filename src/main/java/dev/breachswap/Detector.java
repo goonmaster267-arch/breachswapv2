@@ -47,6 +47,11 @@ public final class Detector {
         boolean charged = attacker.getAttackStrengthScale(0.5f) >= Config.get().requiredCharge / 100f;
         if (!swapped || !fromWeapon || !breachMace || !charged) return;
 
+        if (Config.get().instant) {
+            Hud.show();
+            return;
+        }
+
         PlayerInfo info = client.getConnection().getPlayerInfo(client.player.getUUID());
         long ping = info == null ? 0 : info.getLatency();
         pending.put(target.getId(), System.currentTimeMillis() + Math.min(3000, 500 + 2 * ping));
